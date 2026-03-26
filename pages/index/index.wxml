@@ -1,0 +1,96 @@
+<view class="page-shell">
+  <view class="bg-decor">
+    <view class="decor-frame decor-frame-a"></view>
+    <view class="decor-frame decor-frame-b"></view>
+    <view class="decor-blob decor-blob-a"></view>
+    <view class="decor-blob decor-blob-b"></view>
+    <view class="decor-blob decor-blob-c"></view>
+    <view class="decor-blob decor-blob-d"></view>
+    <view class="decor-line decor-line-a"></view>
+    <view class="decor-line decor-line-b"></view>
+  </view>
+
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="hero-card">
+      <view class="hero-eyebrow">ROUTE WALL</view>
+      <view class="hero-title">Climbwise</view>
+      <view class="hero-desc">记录每条线的状态，持续点亮你的 V0-V10 成长轨迹。</view>
+      <button class="add-btn" bindtap="goToCreate">新增记录</button>
+    </view>
+
+    <view class="growth-board">
+      <view class="growth-head">
+        <text class="growth-title">成长进度</text>
+        <text class="growth-meta">{{gradeProgress.litCount}} / {{gradeProgress.totalCount}} 已点亮</text>
+      </view>
+      <view class="growth-row">
+        <view
+          wx:for="{{gradeProgress.levels}}"
+          wx:key="value"
+          class="grade-dot {{item.lit ? 'grade-dot-on' : ''}}"
+          style="{{item.lit ? 'background:' + item.color + ';' : ''}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">最近路线</text>
+      <text class="section-meta">{{recentRecords.length}} / {{records.length}} 条</text>
+    </view>
+
+    <view wx:if="{{recentRecords.length}}" class="route-list">
+      <view class="route-item" wx:for="{{recentRecords}}" wx:key="id">
+        <view class="left-pin"></view>
+        <view class="route-card" data-id="{{item.id}}" bindtap="goToRoute">
+          <image
+            wx:if="{{item.mediaPath && item.mediaType === 'image'}}"
+            class="route-thumb"
+            src="{{item.mediaPath}}"
+            mode="aspectFill"
+            data-src="{{item.mediaPath}}"
+            bindtap="previewImage"
+          />
+          <view wx:else class="route-thumb route-thumb-empty">NO PIC</view>
+
+          <view class="route-main">
+            <view class="chip-row">
+              <text class="grade-chip" style="background: {{item.gradeColor}};">{{item.grade}}</text>
+              <text class="status-chip status-{{item.statusKey}}">{{item.status}}</text>
+            </view>
+            <view class="route-name">{{item.gymName}}</view>
+            <view class="route-date">{{item.climbDateText}} · {{item.createdAtText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-card">
+      <view class="empty-title">还没有记录</view>
+      <view class="empty-desc">先新增一条记录，这里会自动显示。</view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="tab tab-active" bindtap="goToTimeline">
+      <view class="tab-dot tab-dot-active tab-dot-rock-a"></view>
+      <text class="tab-label">岩时</text>
+    </view>
+    <view class="tab" bindtap="openSmartModal">
+      <view class="tab-dot tab-dot-rock-b"></view>
+      <text class="tab-label tab-label-muted">智能读线</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showSmartModal}}" class="modal-mask" catchtouchmove="true">
+    <view class="modal-card">
+      <view class="modal-title">智能读线功能即将上线</view>
+      <view class="modal-desc">点击“我要体验”优先获得内测资格。</view>
+      <view class="modal-actions">
+        <button class="modal-btn ghost-btn" bindtap="closeSmartModal">稍后再说</button>
+        <button class="modal-btn solid-btn" bindtap="joinWaitlist">我要体验</button>
+      </view>
+    </view>
+  </view>
+</view>

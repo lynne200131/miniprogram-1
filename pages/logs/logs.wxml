@@ -1,0 +1,108 @@
+<view class="page-shell">
+  <view class="bg-decor">
+    <view class="decor-blob decor-blob-a"></view>
+    <view class="decor-blob decor-blob-b"></view>
+    <view class="decor-blob decor-blob-c"></view>
+    <view class="decor-frame decor-frame-a"></view>
+  </view>
+
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="form-card">
+      <view class="card-head">
+        <view>
+          <view class="page-eyebrow">NEW ENTRY</view>
+          <view class="page-title">新增记录</view>
+          <view class="page-desc">记录今天爬的线路、状态和岩馆，让首页的成长轨迹持续点亮。</view>
+        </view>
+        <view class="count-badge">{{recordsCount}} 条</view>
+      </view>
+
+      <view class="field-block">
+        <view class="field-label">照片 / 视频</view>
+        <view wx:if="{{mediaPath}}" class="media-panel">
+          <image
+            wx:if="{{mediaType === 'image'}}"
+            class="media-preview"
+            src="{{mediaPath}}"
+            mode="aspectFill"
+            bindtap="previewImage"
+          />
+          <video
+            wx:elif="{{mediaType === 'video'}}"
+            class="media-preview"
+            src="{{mediaPath}}"
+            object-fit="cover"
+            controls
+          />
+          <button class="remove-btn" bindtap="removeMedia">移除素材</button>
+        </view>
+        <button wx:else class="action-btn soft-btn" bindtap="chooseMedia">上传照片或视频</button>
+      </view>
+
+      <view class="field-block">
+        <view class="field-label">难度等级</view>
+        <picker mode="selector" range="{{gradeOptions}}" range-key="label" value="{{gradeIndex}}" bindchange="onGradeChange">
+          <view class="picker-card">
+            <view class="grade-chip" style="background: {{currentGrade.color}};">{{currentGrade.label}}</view>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="field-block">
+        <view class="field-label">完成状态</view>
+        <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+          <view class="picker-card">
+            <text class="status-text">{{currentStatus.label}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="field-block">
+        <view class="field-label">岩馆名称</view>
+        <input
+          class="text-input"
+          placeholder="例如：Climbwise 静安店"
+          value="{{gymName}}"
+          maxlength="40"
+          bindinput="onGymInput"
+        />
+      </view>
+
+      <view class="field-block">
+        <view class="field-label">日期</view>
+        <picker mode="date" value="{{climbDate}}" bindchange="onDateChange">
+          <view class="picker-card">
+            <text class="status-text">{{climbDate || '选择日期'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <button class="action-btn save-btn" loading="{{saving}}" bindtap="submitRecord">保存记录</button>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="goToTimeline">
+      <view class="nav-dot nav-dot-active"></view>
+      <text class="nav-label">岩时</text>
+    </view>
+    <view class="nav-item nav-item-disabled" bindtap="openSmartModal">
+      <view class="nav-dot"></view>
+      <text class="nav-label">智能读线</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showSmartModal}}" class="modal-mask" catchtouchmove="true">
+    <view class="modal-card">
+      <view class="modal-title">智能读线功能即将上线</view>
+      <view class="modal-desc">点击“我要体验”优先获得内测资格。</view>
+      <view class="modal-actions">
+        <button class="action-btn ghost-btn modal-btn" bindtap="closeSmartModal">稍后再说</button>
+        <button class="action-btn save-btn modal-btn" bindtap="joinWaitlist">我要体验</button>
+      </view>
+    </view>
+  </view>
+</view>

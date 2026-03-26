@@ -1,0 +1,44 @@
+<view class="page-shell">
+  <view class="bg-decor">
+    <view class="decor-frame decor-frame-a"></view>
+    <view class="decor-blob decor-blob-a"></view>
+    <view class="decor-blob decor-blob-b"></view>
+    <view class="decor-blob decor-blob-c"></view>
+  </view>
+
+  <view class="detail-page">
+    <view wx:if="{{record}}" class="detail-shell">
+      <view class="detail-card">
+        <view class="page-eyebrow">ROUTE DETAIL</view>
+        <view class="header-row">
+          <view class="grade-chip" style="background: {{record.gradeColor}};">{{record.grade}}</view>
+          <view class="status-chip status-{{record.statusKey}}">{{record.status}}</view>
+        </view>
+
+        <view class="gym-name">{{record.gymName}}</view>
+        <view class="date-text">{{record.climbDateText}} · {{record.createdAtText}}</view>
+
+        <view wx:if="{{record.mediaPath}}" class="media-wrap">
+          <image
+            wx:if="{{record.mediaType === 'image'}}"
+            class="media-main"
+            src="{{record.mediaPath}}"
+            mode="aspectFill"
+            bindtap="previewImage"
+          />
+          <video
+            wx:elif="{{record.mediaType === 'video'}}"
+            class="media-main"
+            src="{{record.mediaPath}}"
+            controls
+          />
+        </view>
+
+        <view wx:else class="media-empty">
+          <view class="media-empty-title">还没有上传现场图片</view>
+          <view class="media-empty-desc">这条线路目前只有基础记录，后续可以在新增记录页继续补充素材。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
